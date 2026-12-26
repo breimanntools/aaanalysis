@@ -324,3 +324,13 @@ class TestLoadScalesSubcat:
     def test_bad_name_still_raises(self):
         with pytest.raises(ValueError):
             aa.load_scales(name="subcategory")  # not a valid name (it's "subcat")
+
+
+class TestLoadScalesGoldenValues:
+    """Golden values of single cells, taken from the published tables"""
+
+    def test_scales_raw_buna790102_serine(self):
+        """BUNA790102 (alpha-CH chemical shifts) is 4.498 for serine in AAindex."""
+        df_raw = aa.load_scales(name="scales_raw")
+        assert df_raw.loc["S", "BUNA790102"] == pytest.approx(4.498)
+        assert df_raw["BUNA790102"].max() < 5

@@ -143,6 +143,9 @@ Fixed
 - **Notebooks**: every table is shown with ``display_df``, the structure and UniProt examples are
   real executed walkthroughs instead of commented-out stubs, and several notebooks were repaired to
   pass ``nbformat`` validation.
+- :func:`~aaanalysis.load_scales` with ``name="scales_raw"``: serine in ``BUNA790102``
+  (alpha-CH chemical shifts) is 4.498 as in AAindex, not 4498.0. The normalized ``scales`` table
+  already used 4.498.
 
 Documentation
 ~~~~~~~~~~~~~
