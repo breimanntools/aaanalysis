@@ -167,6 +167,8 @@ notes — with cross-references and examples — live in
   Everything else is untouched: `random=False` (the deterministic head-of-class selection) and
   an unseeded `random=True` are byte-identical to before, verified over all 14 bundled datasets
   (#582).
+- `load_scales(name="scales_raw")`: serine in `BUNA790102` (alpha-CH chemical shifts) is 4.498 as
+  in AAindex, not 4498.0. The normalized `scales` table already used 4.498.
 
 ### Changed
 - `CPP.run(n_batches=...)` (scale-axis batching) now returns output identical to the
